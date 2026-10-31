@@ -1,6 +1,6 @@
 # Development image for the Analog Gothic icon kit.
 
-FROM node:24-alpine
+FROM node:26-alpine
 
 RUN apk add --no-cache make
 
