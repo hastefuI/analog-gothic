@@ -23,7 +23,7 @@ When reporting a bug, ensure steps to reproduce the issue are included.
 
 ## Build requirements
 
-Either Node.js 24 or newer with `make`, or Docker. Both run the same
+Either Node.js 26 or newer with `make`, or Docker. Both run the same
 targets, so pick whichever suits your machine.
 
 With Node installed locally, install dependencies from the lockfile:

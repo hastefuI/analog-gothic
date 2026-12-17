@@ -37,8 +37,12 @@
     "browser-sync": "^3.0.4",
     "svgo": "^4.1.0"
   },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0"
+  },
   "engines": {
-    "node": ">=24"
+    "node": ">=26"
   },
   "publishConfig": {
     "access": "public"

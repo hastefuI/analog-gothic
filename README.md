@@ -81,7 +81,7 @@ Inline SVG:
 
 ## Development
 
-Requires Node.js 24+ and `make`. Run `make` to list every target.
+Requires Node.js 26+ and `make`. Run `make` to list every target.
 
 ```bash
 $ make install     # install dependencies from the lockfile
