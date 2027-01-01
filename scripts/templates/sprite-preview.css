@@ -42,9 +42,14 @@ body {
   border-radius: 12px;
 }
 
+#size:has([value="16"]:checked) ~ .grid { --icon-size: 16px; }
+#size:has([value="24"]:checked) ~ .grid { --icon-size: 24px; }
+#size:has([value="32"]:checked) ~ .grid { --icon-size: 32px; }
+#size:has([value="48"]:checked) ~ .grid { --icon-size: 48px; }
+
 .icon {
-  width: 64px;
-  height: 64px;
+  width: var(--icon-size, 64px);
+  height: var(--icon-size, 64px);
 }
 
 .icon svg {

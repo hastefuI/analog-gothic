@@ -74,12 +74,12 @@ function extractSvgParts(svg) {
     viewBox = Number.isFinite(w) && Number.isFinite(h) ? `0 0 ${w} ${h}` : '0 0 24 24';
   }
 
-  // Only viewBox and fill survive onto the <symbol>. fill carries the source's
-  // `currentColor`, without which sprited icons would fall back to black.
+  // Preserve the source's color and pixel edges when scaling the symbol.
   const fillMatch = openAttrs.match(/\bfill\s*=\s*["']([^"']+)["']/i);
   const fill = fillMatch ? fillMatch[1] : null;
+  const shapeRendering = openAttrs.match(/\sshape-rendering\s*=\s*["']([^"']+)["']/i)?.[1];
 
-  return { inner, viewBox, fill };
+  return { inner, viewBox, fill, shapeRendering };
 }
 
 function ensureUniqueIds(base, existing) {
@@ -109,10 +109,11 @@ async function build(inDir, outDir, spriteName) {
     const id = ensureUniqueIds(baseName, usedIds);
 
     try {
-      const { inner, viewBox, fill } = extractSvgParts(raw);
+      const { inner, viewBox, fill, shapeRendering } = extractSvgParts(raw);
       const cleanedInner = inner.replace(/\r?\n/g, ' ').replace(/\s{2,}/g, ' ').trim();
       const fillAttr = fill ? ` fill="${fill}"` : '';
-      symbols.push(`<symbol id="${id}" viewBox="${viewBox}"${fillAttr}>${cleanedInner}</symbol>`);
+      const shapeAttr = shapeRendering ? ` shape-rendering="${shapeRendering}"` : '';
+      symbols.push(`<symbol id="${id}" viewBox="${viewBox}"${fillAttr}${shapeAttr}>${cleanedInner}</symbol>`);
       manifest.push({ id, name: baseName, file: path.basename(file), viewBox });
     } catch (err) {
       console.warn(`Skipping ${file}: ${err.message}`);

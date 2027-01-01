@@ -9,6 +9,14 @@
 <body>
   <h1>SVG Sprite Preview</h1>
   <p>Sprite file: <code>{{SPRITE_NAME}}</code></p>
+  <label for="size">Icon size</label>
+  <select id="size">
+    <option value="16">16px</option>
+    <option value="24">24px</option>
+    <option value="32">32px</option>
+    <option value="48">48px</option>
+    <option value="64" selected>64px</option>
+  </select>
   <hr/>
   <div style="position:absolute;width:0;height:0;overflow:hidden;">{{SPRITE_CONTENT}}</div>
   <div class="grid">{{ICON_LIST}}</div>
